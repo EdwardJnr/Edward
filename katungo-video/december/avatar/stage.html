@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Poppins';font-weight:700;src:url(/home/user/katungo_bots/app/reels/assets/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:'Inter Tight';font-weight:500;src:url(/home/user/katungo_bots/app/reels/assets/fonts/InterTight-Medium.ttf)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(/home/user/katungo_bots/app/reels/assets/fonts/InterTight-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A3529;font-family:'Inter Tight',Helvetica,sans-serif;color:#fff}
+.abs{position:absolute}
+#bg{inset:0;background:radial-gradient(120% 70% at 50% 30%,#16654D 0%,#0F4C3A 55%,#0A3529 100%)}
+#glow{left:-250px;top:900px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,rgba(47,215,154,.22),rgba(47,215,154,0) 65%)}
+#mark{left:430px;top:1050px;opacity:.07}
+#frame{left:80px;top:150px;width:920px;height:1100px;border-radius:48px;overflow:hidden;background:#0A3529;box-shadow:0 0 0 3px rgba(47,215,154,.55),0 40px 100px rgba(0,0,0,.45)}
+#vid{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+#tag{left:80px;top:1160px;font-size:26px;letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:#0A3529;background:#2FD79A;padding:12px 22px;border-radius:999px}
+#bars{left:80px;top:1268px;width:920px;height:70px}
+.bar{position:absolute;bottom:0;width:12px;border-radius:6px;background:#2FD79A}
+#logo{left:80px;top:52px;width:330px;height:80px}
+#cap{left:80px;width:920px;top:1370px;height:430px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:0 .3em;font-family:'Poppins';font-weight:700;line-height:1.12}
+.w{display:inline-block;opacity:0}
+.acc{color:#2FD79A}
+.chip{left:80px;width:920px;height:84px;border-radius:26px;background:rgba(255,255,255,.09);border:2px solid rgba(47,215,154,.35);display:flex;align-items:center;gap:22px;padding:0 28px;font-family:'Poppins';font-weight:700;font-size:40px;opacity:0}
+.chip i{font-style:normal;color:#2FD79A;font-size:28px;letter-spacing:.1em;width:48px}
+.chip b{color:#2FD79A;font-weight:700}
+.chip .tick{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#2FD79A;color:#0A3529;display:flex;align-items:center;justify-content:center;font-size:26px}
+.step{left:80px;width:920px;height:130px;border-radius:36px;background:#fff;color:#0F4C3A;display:flex;align-items:center;gap:30px;padding:0 40px;font-family:'Poppins';font-weight:700;font-size:54px;opacity:0}
+.step i{font-style:normal;width:76px;height:76px;border-radius:50%;background:#2FD79A;color:#0A3529;display:flex;align-items:center;justify-content:center;font-size:40px}
+#cta{left:80px;width:920px;top:1470px;height:150px;border-radius:999px;background:#2FD79A;color:#0A3529;display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:700;font-size:60px;opacity:0}
+#cta2{left:80px;width:920px;top:1655px;text-align:center;font-size:42px;font-weight:500;color:#BFF3DD;opacity:0}
+</style></head><body>
+<div id="bg" class="abs"></div><div id="glow" class="abs"></div>
+<svg id="mark" class="abs" width="900" height="900" viewBox="0 0 442 442"><g stroke="#2FD79A" stroke-width="38" fill="none"><line x1="221" y1="110" x2="221" y2="332"/><line x1="23" y1="124" x2="202" y2="209"/><line x1="23" y1="317" x2="202" y2="234"/><line x1="419" y1="124" x2="240" y2="209"/><line x1="419" y1="317" x2="240" y2="234"/></g></svg>
+<div id="logo" class="abs"><img src="/home/user/katungo_bots/app/reels/assets/logo_icon.png" class="abs" style="left:0;top:0;width:80px;height:80px"><img src="/home/user/katungo_bots/app/reels/assets/logo_word.png" class="abs" style="left:88px;top:0;width:242px;height:80px"></div>
+<div id="frame" class="abs"><img id="vid"></div>
+<div id="tag" class="abs"></div>
+<div id="bars" class="abs"></div>
+<div id="cap" class="abs"></div>
+<div id="stage"></div>
+<div id="cta" class="abs"></div><div id="cta2" class="abs"></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), eo=x=>1-Math.pow(1-x,3), back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let T=null, BARS=[];
+window.load=(t)=>{
+  T=t; document.getElementById("tag").textContent=t.tag;
+  const bars=document.getElementById("bars");
+  for(let i=0;i<48;i++){const b=document.createElement("div");b.className="abs bar";b.style.left=(i*19.2)+"px";bars.appendChild(b);BARS.push(b)}
+  const cap=document.getElementById("cap"); T.phrases.forEach((p,pi)=>{p.els=p.words.map(w=>{const s=document.createElement("span");s.className="w"+(w.a?" acc":"");s.textContent=w.t;s.style.display="none";cap.appendChild(s);return s})});
+  const st=document.getElementById("stage");
+  T.chips.forEach(c=>{const d=document.createElement("div");d.className="abs chip";d.style.top=c.y+"px";d.innerHTML=`<i>${c.n}</i><span><b>/</b>${c.text}</span><span class="tick">✓</span>`;st.appendChild(d);c.el=d});
+  T.steps.forEach(c=>{const d=document.createElement("div");d.className="abs step";d.style.top=c.y+"px";d.innerHTML=`<i>${c.n}</i><span>${c.text}</span>`;st.appendChild(d);c.el=d});
+  document.getElementById("cta").textContent=t.cta.text; document.getElementById("cta2").textContent=t.cta.sub;
+};
+window.seek=async(t,fr,amp)=>{
+  const img=document.getElementById("vid"); img.src=T.frames+"/f"+String(fr).padStart(4,"0")+".jpg"; await img.decode().catch(()=>{});
+  const intro=back(clamp(t/.6)); document.getElementById("frame").style.transform=`scale(${.94+.06*intro})`; document.getElementById("frame").style.opacity=clamp(t/.3);
+  img.style.transform=`scale(${1+.035*t/15})`;
+  document.getElementById("tag").style.opacity=eo(clamp((t-.3)/.4));
+  BARS.forEach((b,i)=>{const w=.35+.65*Math.abs(Math.sin(i*.7+t*9+Math.sin(i*1.9)*2));b.style.height=(6+64*amp*w)+"px";b.style.opacity=clamp(t/.4)});
+  // captions
+  const cap=document.getElementById("cap");
+  let cur=null; for(const p of T.phrases) if(t>=p.in&&t<p.out) cur=p;
+  T.phrases.forEach(p=>p.els.forEach(e=>e.style.display=(p===cur)?"inline-block":"none"));
+  if(cur){ cap.style.fontSize=cur.size+"px"; cur.words.forEach((w,i)=>{const u=eo(clamp((t-w.s)/.22));const e=cur.els[i];e.style.opacity=u;e.style.transform=`translateY(${(1-u)*26}px) scale(${.92+.08*u})`});
+    cap.style.opacity=1-clamp((t-(cur.out-.2))/.2)}
+  // chips
+  const lastChip=T.chipsOut;
+  T.chips.forEach(c=>{const u=back(clamp((t-c.s)/.4)); const o=clamp((t-c.s)/.18)*(1-clamp((t-lastChip)/.3)); c.el.style.opacity=o; c.el.style.transform=`translateX(${(1-u)*120}px)`; c.el.querySelector(".tick").style.opacity=clamp((t-c.s-.15)/.2)});
+  T.steps.forEach(c=>{const u=back(clamp((t-c.s)/.4)); c.el.style.opacity=clamp((t-c.s)/.18)*(1-clamp((t-T.stepsOut)/.25)); c.el.style.transform=`translateY(${(1-u)*60}px)`});
+  const cu=back(clamp((t-T.cta.s)/.45)); const cta=document.getElementById("cta"); cta.style.opacity=clamp((t-T.cta.s)/.15); cta.style.transform=`scale(${.7+.3*cu}) scale(${1+.018*Math.sin(t*7)})`;
+  const c2=document.getElementById("cta2"); c2.style.opacity=eo(clamp((t-T.cta.s2)/.35)); c2.style.transform=`translateY(${(1-eo(clamp((t-T.cta.s2)/.35)))*30}px)`;
+};
+</script></body></html>
