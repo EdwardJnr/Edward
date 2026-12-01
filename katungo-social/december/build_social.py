@@ -36,6 +36,7 @@ CSS = f"""
 .kick{{display:inline-block;background:{MINT};color:{TEAL};font-weight:700;font-size:24px;letter-spacing:.14em;text-transform:uppercase;padding:10px 22px;border-radius:999px;margin-bottom:26px}}
 .card p{{font-size:46px;line-height:1.4;color:#2B2B2B}} .card p b{{color:{TEAL};font-weight:600}}
 .cta{{position:absolute;left:72px;right:72px;background:{MINT};color:{TEAL};border-radius:999px;font-weight:700;text-align:center;font-size:42px;padding:34px 20px}}
+.dark .card{{background:#fff}}
 .photo{{position:absolute;inset:0;background-size:cover;background-position:50% 20%}}
 .fade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,52,40,0) 0%,rgba(9,52,40,0) 38%,rgba(9,52,40,.82) 62%,rgba(9,52,40,.96) 82%,#093428 100%)}}
 .eyebrow{{position:absolute;left:72px;display:flex;align-items:center;gap:20px;color:#BFF3DD;font-weight:600;font-size:28px;letter-spacing:.28em;text-transform:uppercase}}
@@ -59,6 +60,13 @@ def slide(kind, i, n, **k):
         return f'<div class="slide dark"><div class="photo" style="background-image:url({k["img"]})"></div><div class="tint"></div><div class="fade"></div>{BADGE}<div class="eyebrow" style="top:760px"><i></i>{html.escape(k["eyebrow"])}</div><div class="ph" style="top:830px;font-size:{k.get("size",86)}px">{em(k["h"]).replace("<em>","<b>").replace("</em>","</b>")}</div>{num}</div>'
     if kind == "cta":
         return f'<div class="slide dark">{BADGE}<div class="pill">{html.escape(k["pill"])}</div><div class="h" style="top:330px;font-size:{k.get("size",96)}px">{em(k["h"])}</div><div class="sub" style="top:{k.get("sy",760)}px">{em(k["sub"])}</div><div class="cta" style="bottom:150px">{html.escape(k["cta"])}</div>{num}</div>'
+    if kind == "single_text":
+        return f'<div class="slide">{BADGE}<div class="pill">{html.escape(k["pill"])}</div><div class="h" style="top:330px;font-size:{k.get("size",96)}px">{em(k["h"])}</div><div class="sub" style="top:{k.get("sy",900)}px">{em(k.get("sub",""))}</div></div>'
+    if kind == "single_list":
+        rows = "".join(f'<div class="card" style="top:{k.get("ly",640)+j*k.get("step",150)}px;padding:30px 44px;display:flex;align-items:center;gap:30px"><span class="kick" style="margin:0">{j+1}</span><p style="font-size:40px;line-height:1.25">{t}</p></div>' for j, t in enumerate(k["items"]))
+        return f'<div class="slide">{BADGE}<div class="pill">{html.escape(k["pill"])}</div><div class="h" style="top:300px;font-size:{k.get("size",76)}px">{em(k["h"])}</div>{rows}</div>'
+    if kind == "wa":
+        return f'<div class="slide dark" style="height:1920px">{BADGE}<div class="pill">{html.escape(k["pill"])}</div><div class="h" style="top:420px;font-size:116px">{em(k["h"])}</div><div class="sub" style="top:1060px;font-size:50px">{em(k["sub"])}</div><div class="cta" style="bottom:210px;font-size:50px">{html.escape(k["cta"])}</div></div>'
     if kind == "single":
         return f'<div class="slide dark" id="single"><div class="photo" style="background-image:url({k["img"]})"></div><div class="tint"></div><div class="fade"></div>{BADGE}<div class="eyebrow" style="top:780px"><i></i>{html.escape(k["eyebrow"])}</div><div class="ph" style="top:850px;font-size:{k.get("size",92)}px">{em(k["h"]).replace("<em>","<b>").replace("</em>","</b>")}</div></div>'
 
