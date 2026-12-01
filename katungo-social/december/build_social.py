@@ -37,7 +37,7 @@ CSS = f"""
 .card p{{font-size:46px;line-height:1.4;color:#2B2B2B}} .card p b{{color:{TEAL};font-weight:600}}
 .cta{{position:absolute;left:72px;right:72px;background:{MINT};color:{TEAL};border-radius:999px;font-weight:700;text-align:center;font-size:42px;padding:34px 20px}}
 .dark .card{{background:#fff}}
-.photo{{position:absolute;inset:0;background-size:cover;background-position:50% 20%}}
+.photo{{position:absolute;inset:0;background-size:cover;background-position:50% 15%}}
 .fade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,52,40,0) 0%,rgba(9,52,40,0) 38%,rgba(9,52,40,.82) 62%,rgba(9,52,40,.96) 82%,#093428 100%)}}
 .eyebrow{{position:absolute;left:72px;display:flex;align-items:center;gap:20px;color:#BFF3DD;font-weight:600;font-size:28px;letter-spacing:.28em;text-transform:uppercase}}
 .eyebrow i{{display:block;width:64px;height:8px;border-radius:4px;background:{MINT}}}
