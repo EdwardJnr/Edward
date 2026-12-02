@@ -67,6 +67,8 @@ def slide(kind, i, n, **k):
         return f'<div class="slide">{BADGE}<div class="pill">{html.escape(k["pill"])}</div><div class="h" style="top:300px;font-size:{k.get("size",76)}px">{em(k["h"])}</div>{rows}</div>'
     if kind == "wa":
         return f'<div class="slide dark" style="height:1920px">{BADGE}<div class="pill">{html.escape(k["pill"])}</div><div class="h" style="top:420px;font-size:116px">{em(k["h"])}</div><div class="sub" style="top:1060px;font-size:50px">{em(k["sub"])}</div><div class="cta" style="bottom:210px;font-size:50px">{html.escape(k["cta"])}</div></div>'
+    if kind == "single_tall":
+        return f'<div class="slide dark" style="height:1920px"><div class="photo" style="background-image:url({k["img"]})"></div><div class="tint"></div><div class="fade" style="background:linear-gradient(180deg,rgba(9,52,40,0) 0%,rgba(9,52,40,0) 45%,rgba(9,52,40,.85) 66%,#093428 88%)"></div>{BADGE}<div class="eyebrow" style="top:1190px"><i></i>{html.escape(k["eyebrow"])}</div><div class="ph" style="top:1260px;font-size:{k.get("size",100)}px">{em(k["h"]).replace("<em>","<b>").replace("</em>","</b>")}</div><div class="cta" style="bottom:140px;font-size:46px">{html.escape(k["cta"])}</div></div>'
     if kind == "single":
         return f'<div class="slide dark" id="single"><div class="photo" style="background-image:url({k["img"]})"></div><div class="tint"></div><div class="fade"></div>{BADGE}<div class="eyebrow" style="top:780px"><i></i>{html.escape(k["eyebrow"])}</div><div class="ph" style="top:850px;font-size:{k.get("size",92)}px">{em(k["h"]).replace("<em>","<b>").replace("</em>","</b>")}</div></div>'
 
